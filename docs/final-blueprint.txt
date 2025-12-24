@@ -1,0 +1,1611 @@
+================================================================================
+ED AI TUTOR — ULTIMATE BLUEPRINT v5.1 (FINAL)
+================================================================================
+"WORLD'S BEST EMERGENCY MEDICINE AI TUTOR"
+================================================================================
+
+This document defines the complete architecture for the ED AI Tutor platform,
+including system design, evidence pipelines, hallucination safeguards, model
+integration, UX layers, PDF ingestion, and performance targets.
+
+================================================================================
+Created: December 2025
+Version: 5.1 (Final Release)
+Project: www.edaitutor.org
+Purpose: Fully Independent, High-Performance Medical Education & Reasoning Engine
+Target Users: Emergency Medicine Trainees (ACEM/RCEM/Global)
+
+================================================================================
+WHAT'S IN THIS BLUEPRINT
+================================================================================
+
+This blueprint incorporates:
+• 5 GPT instruction sets (Main, Beta, Primary Exam, Fellowship Exam, EBM Research)
+• 4 Non-Negotiable Core Principles
+• 5 Critical Performance Optimizations
+• Complete system architecture
+• Implementation code samples
+• 13-phase development roadmap
+• Performance and success metrics
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ OPTIMIZATION 1: Evidence-Layer Caching & Batching                           │
+│ → Latency: 3-7 seconds → 0.5-1.5 seconds                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ OPTIMIZATION 2: Intelligent Claim Extraction Module                         │
+│ → Accurate, categorized verification pipelines                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ OPTIMIZATION 3: Formal Confidence Scoring Rubric                            │
+│ → Predictable, safe, consistent outputs                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ OPTIMIZATION 4: Professional Exam Mode UX                                   │
+│ → Clean, mobile-friendly, trustworthy interface                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ OPTIMIZATION 5: Robust PDF Extraction Pipeline                              │
+│ → Stable, repeatable PDF → Questions flow                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+⚠️  SECTION 0: NON-NEGOTIABLE CORE PRINCIPLES
+================================================================================
+
+These 4 principles are ABSOLUTE RULES that apply to EVERY function, mode, and
+output. They cannot be bypassed, overridden, or compromised.
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│   PRINCIPLE 1: Clinical Engine → Accredited Guidelines + FOAMed ONLY        │
+│                                                                             │
+│   PRINCIPLE 2: ALL Modes → Evidence-Based Sources + Research Engines        │
+│                                                                             │
+│   PRINCIPLE 3: Exam Mode → ACEM/RCEM Standards + Accredited Textbooks       │
+│                                                                             │
+│   PRINCIPLE 4: Anti-Hallucination → ALWAYS ON, Never Compromise             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 1: SYSTEM ARCHITECTURE (OPTIMIZED)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              USER INTERFACE                                 │
+│                    (Next.js + Tailwind CSS — Vercel)                        │
+│                                                                             │
+│   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐        │
+│   │ ChatPage │ │ ExamView │ │ OSCEView │ │ Research │ │ PDFUpload│        │
+│   └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘        │
+│                                                                             │
+│   ⭐ OPTIMIZATION 4: React State Machine + Clean Question Cards             │
+│      + Mobile-Friendly + Smooth Animations                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         MODE SELECTOR                                       │
+│   ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐              │
+│   │  Clinical  │ │  Teaching  │ │    Exam    │ │  Research  │              │
+│   └────────────┘ └────────────┘ └────────────┘ └────────────┘              │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│              ⭐ OPTIMIZATION 1: EVIDENCE LAYER (HIGH-PERFORMANCE)           │
+│                                                                             │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                      CACHING LAYER (Redis/Supabase)                 │  │
+│   │                                                                     │  │
+│   │   • Pre-cached evidence packages for common topics                  │  │
+│   │   • TTL-based cache invalidation                                    │  │
+│   │   • Invalidate cache when guideline timestamp or version            │  │
+│   │     mismatch detected                                               │  │
+│   │   • Cache hit → 0.1-0.3 seconds                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                    Cache Miss ▼                                             │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                    BATCH API PROCESSOR                              │  │
+│   │                                                                     │  │
+│   │   Parallel calls to:                                                │  │
+│   │   • PubMed API ────────┐                                            │  │
+│   │   • Google Scholar ────┼──→ Aggregator → Cache → Response           │  │
+│   │     (via SerpAPI)      │                                            │  │
+│   │   • Crossref API ──────┤                                            │  │
+│   │   • OpenAlex API ──────┘                                            │  │
+│   │                                                                     │  │
+│   │   Batch processing: 3-7 sec → 0.5-1.5 sec                           │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│   PRE-CACHED COMMON TOPICS:                                                 │
+│   Chest Pain, DKA, Bronchiolitis, Sepsis, Stroke, Trauma, ACS,             │
+│   Arrhythmias, Paediatric Emergencies, Toxicology, etc.                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                       APPLICATION LAYER                                     │
+│                     (Mode Engines + Logic)                                  │
+│                                                                             │
+│   CLINICAL ENGINES:                                                         │
+│   clinicalEngine | redFlagEngine | paedsEngine | vbgAbgEngine              │
+│   ecgEngine | traumaEngine | toxEngine | calculatorEngine                  │
+│                                                                             │
+│   EXAM ENGINES:                                                             │
+│   mcqEngine | saqEngine | vivaEngine | osceEngine | scbdEngine             │
+│   markingEngine | modeDetector                                             │
+│                                                                             │
+│   RESEARCH ENGINES:                                                         │
+│   picoEngine | caspEngine | gradeEngine | metaAnalysisEngine               │
+│                                                                             │
+│   ⭐ OPTIMIZATION 5: PDF EXTRACTION ENGINE                                  │
+│   pdfExtractor | chunkProcessor | structuredOutputGenerator                │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│        ⭐ OPTIMIZATION 2 & 3: ANTI-HALLUCINATION LAYER (ENHANCED)           │
+│                                                                             │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                    CLAIM EXTRACTION MODULE                          │  │
+│   │                                                                     │  │
+│   │   Input Text → Regex + LLM-Assisted Extraction → Categorized Claims │  │
+│   │                                                                     │  │
+│   │   Categories:                                                       │  │
+│   │   ┌─────────────────────┐    ┌─────────────────────┐               │  │
+│   │   │ GUIDELINE/CLINICAL  │    │ RESEARCH/STATISTICAL│               │  │
+│   │   │ Claims              │    │ Claims              │               │  │
+│   │   │                     │    │                     │               │  │
+│   │   │ → Verify against    │    │ → Verify against    │               │  │
+│   │   │   accredited        │    │   PubMed/Scholar    │               │  │
+│   │   │   guidelines        │    │   with DOI chain    │               │  │
+│   │   └─────────────────────┘    └─────────────────────┘               │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                              ▼                                              │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                 CONFIDENCE SCORING RUBRIC                           │  │
+│   │                                                                     │  │
+│   │   ┌──────────┬────────┬─────────────────────────────────────────┐  │  │
+│   │   │ Level    │ Icon   │ Criteria                                │  │  │
+│   │   ├──────────┼────────┼─────────────────────────────────────────┤  │  │
+│   │   │ HIGH     │ 🟢     │ Verified by ≥2 accredited sources OR    │  │  │
+│   │   │          │        │ strong guideline (ACEM/RCEM/ANZCOR)     │  │  │
+│   │   ├──────────┼────────┼─────────────────────────────────────────┤  │  │
+│   │   │ MEDIUM   │ 🟡     │ Verified by 1 source; minimal conflict  │  │  │
+│   │   ├──────────┼────────┼─────────────────────────────────────────┤  │  │
+│   │   │ LOW      │ ⚪     │ Evidence weak or contradictory          │  │  │
+│   │   ├──────────┼────────┼─────────────────────────────────────────┤  │  │
+│   │   │ UNCERTAIN│ ❓     │ No verified source found                │  │  │
+│   │   │          │        │ → Output: "Unable to verify"            │  │  │
+│   │   └──────────┴────────┴─────────────────────────────────────────┘  │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                  │
+                                  ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         LLM ADAPTER LAYER                                   │
+│               (Unified interface for all LLM providers)                     │
+│                                                                             │
+│   ┌──────────────┐    ┌──────────────┐    ┌──────────────┐                 │
+│   │   OpenAI     │    │  Anthropic   │    │    Llama     │                 │
+│   │  GPT-4/5     │    │ Claude       │    │  (Local/API) │                 │
+│   │  [PRIMARY]   │    │ Sonnet 4     │    │   [FUTURE]   │                 │
+│   │              │    │ [SECONDARY]  │    │              │                 │
+│   └──────────────┘    └──────────────┘    └──────────────┘                 │
+│                                                                             │
+│   Claude Model: claude-sonnet-4-20250514                                    │
+│                                                                             │
+│   Features: Auto-failover, Load balancing, Cost tracking                    │
+│   All LLMs receive: 4 Principles + Evidence requirements + Anti-halluc.     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 2: OPTIMIZATION 1 — HIGH-PERFORMANCE EVIDENCE LAYER
+================================================================================
+
+PROBLEM:
+Stacked API calls (PubMed → Scholar → Crossref → OpenAlex) create 3-7 second
+latency, making the platform feel slow.
+
+SOLUTION: Three-Tier Caching + Batch Processing
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        EVIDENCE LAYER ARCHITECTURE                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   TIER 1: PRE-COMPUTED CACHE (Instant - <100ms)                            │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │ Pre-cached evidence packages for HIGH-FREQUENCY topics:             │  │
+│   │                                                                     │  │
+│   │ CARDIOLOGY: Chest pain, ACS, STEMI, NSTEMI, Arrhythmias, AF,       │  │
+│   │             Heart failure, Aortic dissection, PE, Syncope           │  │
+│   │                                                                     │  │
+│   │ RESPIRATORY: Asthma, COPD, Pneumonia, Bronchiolitis, Croup,        │  │
+│   │              Pneumothorax, Pulmonary oedema                         │  │
+│   │                                                                     │  │
+│   │ ENDOCRINE: DKA, HHS, Hypoglycaemia, Thyroid storm, Adrenal crisis  │  │
+│   │                                                                     │  │
+│   │ NEUROLOGY: Stroke, TIA, Seizures, Meningitis, SAH, Status          │  │
+│   │                                                                     │  │
+│   │ PAEDIATRICS: Febrile child, Bronchiolitis, Croup, NAI, Sepsis      │  │
+│   │                                                                     │  │
+│   │ TRAUMA: Primary survey, Secondary survey, Head injury, Burns,       │  │
+│   │         C-spine, Chest trauma, Abdominal trauma                     │  │
+│   │                                                                     │  │
+│   │ TOXICOLOGY: Paracetamol, Salicylates, Opioids, Sympathomimetics,   │  │
+│   │             Anticholinergics, Alcohols                              │  │
+│   │                                                                     │  │
+│   │ SEPSIS: Sepsis, Septic shock, Meningococcal disease                │  │
+│   │                                                                     │  │
+│   │ Updated: Weekly or when guidelines change                          │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│   TIER 2: REDIS/SUPABASE CACHE (Fast - 100-500ms)                          │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │ • Query-based caching with TTL (24-72 hours)                        │  │
+│   │ • Stores: API responses, computed evidence packages                 │  │
+│   │ • Key format: `evidence:{topic}:{mode}:{hash}`                      │  │
+│   │ • Invalidate cache when guideline timestamp or version              │  │
+│   │   mismatch detected                                                 │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│   TIER 3: LIVE API BATCH PROCESSOR (Slower - 0.5-1.5s)                     │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   async function batchFetchEvidence(query: string) {                │  │
+│   │     // Parallel API calls - NOT sequential                          │  │
+│   │     const [pubmed, scholar, crossref, openAlex] = await Promise.all([│  │
+│   │       fetchPubMed(query),                                           │  │
+│   │       fetchGoogleScholar(query),  // via SerpAPI                    │  │
+│   │       fetchCrossref(query),                                         │  │
+│   │       fetchOpenAlex(query)                                          │  │
+│   │     ]);                                                             │  │
+│   │                                                                     │  │
+│   │     const evidencePackage = aggregateResults(...);                  │  │
+│   │     await cache.set(`evidence:${query}`, evidencePackage, TTL);     │  │
+│   │     return evidencePackage;                                         │  │
+│   │   }                                                                 │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│   RESEARCH API INTEGRATIONS:                                                │
+│   • PubMed API (NCBI E-utilities) — Official API                           │
+│   • Google Scholar (via SerpAPI or similar) — No official API              │
+│   • Crossref API — DOI verification                                        │
+│   • OpenAlex API — Open research data                                      │
+│   • Semantic Scholar API — Paper metadata                                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+CACHE INVALIDATION RULES:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ • TTL expiry: 24-72 hours depending on topic volatility                    │
+│ • Version mismatch: Invalidate when guideline version changes              │
+│ • Timestamp mismatch: Invalidate when source document updated              │
+│ • Manual purge: Admin can force refresh for specific topics                │
+│ • Cascade invalidation: Child caches invalidate when parent updates        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PERFORMANCE TARGETS:
+
+┌────────────────────┬─────────────────┬─────────────────┐
+│ Scenario           │ Before          │ After           │
+├────────────────────┼─────────────────┼─────────────────┤
+│ Pre-cached topic   │ 3-7 seconds     │ <100ms          │
+│ Cached query       │ 3-7 seconds     │ 100-500ms       │
+│ Fresh query        │ 3-7 seconds     │ 0.5-1.5 seconds │
+└────────────────────┴─────────────────┴─────────────────┘
+
+================================================================================
+SECTION 3: OPTIMIZATION 2 — INTELLIGENT CLAIM EXTRACTION
+================================================================================
+
+PROBLEM:
+Anti-hallucination requires identifying claims embedded in paragraphs, bullets,
+and clinical lists — complex NLP challenge.
+
+SOLUTION: Two-Stage Claim Extraction + Categorization
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                      CLAIM EXTRACTION PIPELINE                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   STAGE 1: EXTRACTION (Regex + LLM-Assisted)                               │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   Input: Raw LLM output text                                        │  │
+│   │                                                                     │  │
+│   │   Step 1: Regex Pattern Matching                                    │  │
+│   │   • Dosage patterns: /\d+\s*(mg|mcg|g|ml|units?)/gi                 │  │
+│   │   • Percentage patterns: /\d+(\.\d+)?%/g                            │  │
+│   │   • Statistical patterns: /(sensitivity|specificity|NPV|PPV)/gi     │  │
+│   │   • Citation patterns: /\([A-Z][a-z]+\s+et\s+al\.?,?\s*\d{4}\)/g    │  │
+│   │                                                                     │  │
+│   │   Step 2: LLM-Assisted Extraction                                   │  │
+│   │   Prompt: "Extract all factual claims from this text. A claim is    │  │
+│   │   any statement that can be verified as true or false. Return as    │  │
+│   │   JSON array."                                                      │  │
+│   │                                                                     │  │
+│   │   Output: Array of extracted claims                                 │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                              ▼                                              │
+│   STAGE 2: CATEGORIZATION                                                  │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   ┌─────────────────────────────┬─────────────────────────────────┐│  │
+│   │   │  GUIDELINE/CLINICAL CLAIMS  │  RESEARCH/STATISTICAL CLAIMS   ││  │
+│   │   ├─────────────────────────────┼─────────────────────────────────┤│  │
+│   │   │ • Treatment recommendations │ • Study results                 ││  │
+│   │   │ • Drug dosages              │ • Percentages / statistics      ││  │
+│   │   │ • Clinical criteria         │ • NNT / NNH values              ││  │
+│   │   │ • Red flag symptoms         │ • Meta-analysis findings        ││  │
+│   │   │ • Diagnostic criteria       │ • Comparative outcomes          ││  │
+│   │   │ • Management pathways       │ • Incidence / prevalence        ││  │
+│   │   ├─────────────────────────────┼─────────────────────────────────┤│  │
+│   │   │ VERIFICATION PIPELINE:      │ VERIFICATION PIPELINE:          ││  │
+│   │   │ → Check accredited          │ → Check PubMed / Scholar        ││  │
+│   │   │   guidelines (ACEM, RCEM,   │   (via SerpAPI)                 ││  │
+│   │   │   ANZCOR, ATLS, etc.)       │ → Verify DOI exists             ││  │
+│   │   │ → Check approved textbooks  │ → Cross-reference Crossref      ││  │
+│   │   │ → Check FOAMed sources      │ → Validate statistics           ││  │
+│   │   └─────────────────────────────┴─────────────────────────────────┘│  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+IMPLEMENTATION CODE:
+
+```typescript
+// packages/anti-hallucination/claimExtractor.ts
+
+interface Claim {
+  text: string;
+  type: 'guideline' | 'research';
+  confidence: number;
+  sourceRequired: boolean;
+}
+
+class ClaimExtractor {
+  
+  private guidelinePatterns = [
+    /recommend(ed|s|ation)?/gi,
+    /should\s+(be\s+)?(given|administered|used)/gi,
+    /first[- ]line\s+(treatment|therapy)/gi,
+    /contraindicated/gi,
+    /indicated\s+for/gi,
+  ];
+  
+  private researchPatterns = [
+    /\d+(\.\d+)?%/g,
+    /sensitivity|specificity|PPV|NPV/gi,
+    /NNT|NNH|RR|OR|HR/gi,
+    /p\s*[<>=]\s*0\.\d+/gi,
+    /95%\s*CI/gi,
+  ];
+  
+  async extractClaims(text: string): Promise<Claim[]> {
+    // Stage 1: Regex extraction
+    const regexClaims = this.extractByRegex(text);
+    
+    // Stage 2: LLM-assisted extraction
+    const llmClaims = await this.extractByLLM(text);
+    
+    // Merge and deduplicate
+    const allClaims = this.mergeClaims(regexClaims, llmClaims);
+    
+    // Categorize each claim
+    return allClaims.map(claim => this.categorizeClaim(claim));
+  }
+  
+  private categorizeClaim(claim: Claim): Claim {
+    const isGuideline = this.guidelinePatterns.some(p => p.test(claim.text));
+    const isResearch = this.researchPatterns.some(p => p.test(claim.text));
+    
+    return {
+      ...claim,
+      type: isResearch ? 'research' : 'guideline',
+      sourceRequired: true
+    };
+  }
+}
+```
+
+================================================================================
+SECTION 4: OPTIMIZATION 3 — FORMAL CONFIDENCE SCORING RUBRIC
+================================================================================
+
+PROBLEM:
+Confidence scoring without a formal framework leads to inconsistent, 
+unpredictable outputs.
+
+SOLUTION: Defined Rubric with Clear Criteria
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    CONFIDENCE SCORING RUBRIC                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   ┌──────────┬────────┬─────────────────────────────────────────────────┐  │
+│   │ LEVEL    │ ICON   │ CRITERIA                                        │  │
+│   ├──────────┼────────┼─────────────────────────────────────────────────┤  │
+│   │          │        │                                                 │  │
+│   │ HIGH     │ 🟢     │ Claim verified by:                              │  │
+│   │          │        │ • ≥2 independent accredited sources, OR         │  │
+│   │          │        │ • Strong guideline (ACEM, RCEM, ANZCOR, ATLS,   │  │
+│   │          │        │   AHA, ILCOR, NICE, WHO), OR                    │  │
+│   │          │        │ • Established textbook (Tintinalli, Rosen's,    │  │
+│   │          │        │   Cameron's) with no conflicting evidence       │  │
+│   │          │        │                                                 │  │
+│   │          │        │ → Output claim confidently                      │  │
+│   │          │        │                                                 │  │
+│   ├──────────┼────────┼─────────────────────────────────────────────────┤  │
+│   │          │        │                                                 │  │
+│   │ MEDIUM   │ 🟡     │ Claim verified by:                              │  │
+│   │          │        │ • 1 accredited source with no direct conflict   │  │
+│   │          │        │ • FOAMed source (LITFL, EM Cases) aligned       │  │
+│   │          │        │   with guidelines                               │  │
+│   │          │        │ • Recent peer-reviewed study (not yet in        │  │
+│   │          │        │   guidelines)                                   │  │
+│   │          │        │                                                 │  │
+│   │          │        │ → Output claim with source attribution          │  │
+│   │          │        │                                                 │  │
+│   ├──────────┼────────┼─────────────────────────────────────────────────┤  │
+│   │          │        │                                                 │  │
+│   │ LOW      │ ⚪     │ Evidence is:                                    │  │
+│   │          │        │ • Weak (single low-quality study)               │  │
+│   │          │        │ • Contradictory (sources disagree)              │  │
+│   │          │        │ • Outdated (>5 years, no recent confirmation)   │  │
+│   │          │        │ • Expert opinion only                           │  │
+│   │          │        │                                                 │  │
+│   │          │        │ → Output with explicit caveat:                  │  │
+│   │          │        │   "Evidence is limited/conflicting"             │  │
+│   │          │        │                                                 │  │
+│   ├──────────┼────────┼─────────────────────────────────────────────────┤  │
+│   │          │        │                                                 │  │
+│   │ UNCERTAIN│ ❓     │ No verified source found:                       │  │
+│   │          │        │ • Claim could not be verified                   │  │
+│   │          │        │ • All verification attempts failed              │  │
+│   │          │        │ • Potential hallucination detected              │  │
+│   │          │        │                                                 │  │
+│   │          │        │ → DO NOT OUTPUT CLAIM                           │  │
+│   │          │        │ → Replace with: "Unable to verify — source      │  │
+│   │          │        │   required"                                     │  │
+│   │          │        │                                                 │  │
+│   └──────────┴────────┴─────────────────────────────────────────────────┘  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+IMPLEMENTATION CODE:
+
+```typescript
+// packages/anti-hallucination/confidenceScorer.ts
+
+type ConfidenceLevel = 'high' | 'medium' | 'low' | 'uncertain';
+
+interface ScoringResult {
+  level: ConfidenceLevel;
+  icon: string;
+  sources: Source[];
+  conflicts: boolean;
+  outputAllowed: boolean;
+  caveat?: string;
+}
+
+class ConfidenceScorer {
+  
+  private ICONS = {
+    high: '🟢',
+    medium: '🟡',
+    low: '⚪',
+    uncertain: '❓'
+  };
+  
+  score(verificationResult: VerificationResult): ScoringResult {
+    const { sources, conflicts } = verificationResult;
+    
+    // HIGH: ≥2 sources OR strong guideline
+    if (this.hasStrongGuideline(sources) || sources.length >= 2) {
+      if (!conflicts) {
+        return {
+          level: 'high',
+          icon: this.ICONS.high,
+          sources,
+          conflicts: false,
+          outputAllowed: true
+        };
+      }
+    }
+    
+    // MEDIUM: 1 source, no conflict
+    if (sources.length === 1 && !conflicts) {
+      return {
+        level: 'medium',
+        icon: this.ICONS.medium,
+        sources,
+        conflicts: false,
+        outputAllowed: true,
+        caveat: `Source: ${sources[0].name}`
+      };
+    }
+    
+    // LOW: Weak or conflicting evidence
+    if (sources.length > 0 && (conflicts || this.isWeakEvidence(sources))) {
+      return {
+        level: 'low',
+        icon: this.ICONS.low,
+        sources,
+        conflicts,
+        outputAllowed: true,
+        caveat: 'Evidence is limited or conflicting'
+      };
+    }
+    
+    // UNCERTAIN: No sources
+    return {
+      level: 'uncertain',
+      icon: this.ICONS.uncertain,
+      sources: [],
+      conflicts: false,
+      outputAllowed: false,
+      caveat: 'Unable to verify — source required'
+    };
+  }
+  
+  private hasStrongGuideline(sources: Source[]): boolean {
+    const strongGuidelines = [
+      'ACEM', 'RCEM', 'ANZCOR', 'ATLS', 'AHA', 'ILCOR', 
+      'NICE', 'WHO', 'RCH', 'PCH', 'Starship'
+    ];
+    return sources.some(s => 
+      strongGuidelines.some(g => s.name.includes(g))
+    );
+  }
+}
+```
+
+================================================================================
+SECTION 5: OPTIMIZATION 4 — PROFESSIONAL EXAM MODE UX
+================================================================================
+
+PROBLEM:
+Exam mode requires complex UX: hide/reveal answers, timers, pagination,
+mode switching, and user history persistence.
+
+SOLUTION: React State Machine + Clean Component Architecture
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        EXAM MODE UX ARCHITECTURE                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   STATE MACHINE:                                                            │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   ┌─────────┐    Start     ┌─────────┐   Finish    ┌─────────┐    │  │
+│   │   │  IDLE   │ ──────────→  │ IN_EXAM │ ─────────→  │ REVIEW  │    │  │
+│   │   └─────────┘              └─────────┘             └─────────┘    │  │
+│   │        ↑                        │                       │          │  │
+│   │        │                        │ Switch Mode           │          │  │
+│   │        │                        ▼                       │          │  │
+│   │        │                   ┌─────────┐                  │          │  │
+│   │        │                   │  STUDY  │                  │          │  │
+│   │        │                   └─────────┘                  │          │  │
+│   │        │                        │                       │          │  │
+│   │        └────────────────────────┴───────────────────────┘          │  │
+│   │                            Reset                                    │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│   EXAM STATES:                                                             │
+│   • IDLE: No exam active, show options                                     │
+│   • IN_EXAM: Questions displayed, answers hidden, timer running            │
+│   • STUDY: Questions displayed, answers visible immediately                │
+│   • REVIEW: Exam complete, all answers revealed with marking               │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+COMPONENT HIERARCHY:
+
+```
+ExamPage/
+├── ExamHeader/
+│   ├── ModeToggle (Study/Exam)
+│   ├── Timer
+│   ├── Progress (3/10 questions)
+│   └── FinishButton
+│
+├── QuestionCard/
+│   ├── QuestionNumber
+│   ├── QuestionStem
+│   ├── AnswerOptions (MCQ) / AnswerArea (SAQ)
+│   ├── FlagButton
+│   └── RevealedAnswer (hidden in exam mode)
+│
+├── QuestionNavigation/
+│   ├── PreviousButton
+│   ├── QuestionDots
+│   └── NextButton
+│
+├── ExamResults/ (Review mode only)
+│   ├── ScoreSummary
+│   ├── QuestionReview
+│   ├── ModelAnswers
+│   └── MarkingFeedback
+│
+└── ExamHistory/
+    ├── PastExams
+    ├── PerformanceChart
+    └── WeakAreaAnalysis
+```
+
+KEY UX FEATURES:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Feature                    │ Implementation                                 │
+├────────────────────────────┼───────────────────────────────────────────────┤
+│ Hide answers until finish  │ State: answersRevealed = false until REVIEW   │
+│ Timer                      │ useTimer hook with pause/resume                │
+│ Pagination                 │ currentQuestion index + navigation buttons    │
+│ Smooth reveal animation    │ Framer Motion / CSS transitions               │
+│ Mobile-friendly            │ Tailwind responsive classes                   │
+│ Persist user history       │ Supabase + local storage fallback             │
+│ Mode switching             │ Toggle updates state machine                  │
+│ Flag questions             │ flaggedQuestions array in state               │
+└────────────────────────────┴───────────────────────────────────────────────┘
+
+IMPLEMENTATION CODE:
+
+```typescript
+// apps/web/components/exam/useExamState.ts
+
+import { useReducer } from 'react';
+
+type ExamState = 'idle' | 'in_exam' | 'study' | 'review';
+
+interface ExamContext {
+  state: ExamState;
+  questions: Question[];
+  currentIndex: number;
+  answers: Record<number, string>;
+  flagged: number[];
+  timeRemaining: number;
+  startTime: Date | null;
+}
+
+type ExamAction = 
+  | { type: 'START_EXAM'; questions: Question[] }
+  | { type: 'START_STUDY'; questions: Question[] }
+  | { type: 'ANSWER'; index: number; answer: string }
+  | { type: 'NEXT' }
+  | { type: 'PREVIOUS' }
+  | { type: 'FLAG'; index: number }
+  | { type: 'FINISH' }
+  | { type: 'RESET' };
+
+function examReducer(state: ExamContext, action: ExamAction): ExamContext {
+  switch (action.type) {
+    case 'START_EXAM':
+      return {
+        ...state,
+        state: 'in_exam',
+        questions: action.questions,
+        currentIndex: 0,
+        answers: {},
+        flagged: [],
+        startTime: new Date()
+      };
+    case 'START_STUDY':
+      return {
+        ...state,
+        state: 'study',
+        questions: action.questions,
+        currentIndex: 0
+      };
+    case 'FINISH':
+      return {
+        ...state,
+        state: 'review'
+      };
+    case 'RESET':
+      return {
+        ...state,
+        state: 'idle',
+        questions: [],
+        currentIndex: 0,
+        answers: {},
+        flagged: []
+      };
+    // ... other cases
+  }
+}
+
+export function useExamState() {
+  const [context, dispatch] = useReducer(examReducer, initialContext);
+  
+  return {
+    ...context,
+    startExam: (questions: Question[]) => 
+      dispatch({ type: 'START_EXAM', questions }),
+    startStudy: (questions: Question[]) => 
+      dispatch({ type: 'START_STUDY', questions }),
+    finish: () => dispatch({ type: 'FINISH' }),
+    reset: () => dispatch({ type: 'RESET' }),
+    // ... other actions
+  };
+}
+```
+
+MOBILE-FIRST DESIGN:
+
+```css
+/* Responsive breakpoints */
+.question-card {
+  @apply w-full p-4 md:p-6 lg:p-8;
+  @apply text-base md:text-lg;
+}
+
+.answer-option {
+  @apply p-3 md:p-4 mb-2;
+  @apply touch-manipulation; /* Better touch targets */
+  @apply min-h-[48px]; /* Accessible tap target */
+}
+
+.navigation {
+  @apply fixed bottom-0 left-0 right-0 md:relative;
+  @apply bg-white border-t md:border-none;
+  @apply p-4 flex justify-between;
+}
+```
+
+================================================================================
+SECTION 6: OPTIMIZATION 5 — ROBUST PDF EXTRACTION PIPELINE
+================================================================================
+
+PROBLEM:
+Medical PDFs have complex structures: dual-columns, footnotes, tables,
+image-based pages, OCR errors.
+
+SOLUTION: Claude Sonnet 4 OCR + Intelligent Chunking + Structured Output
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     PDF EXTRACTION PIPELINE                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   STAGE 1: PDF INTAKE                                                      │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   User Upload → File Validation → Type Detection                    │  │
+│   │                                                                     │  │
+│   │   Supported types:                                                  │  │
+│   │   • Native PDF (text extractable)                                   │  │
+│   │   • Scanned PDF (requires OCR)                                      │  │
+│   │   • Mixed PDF (text + images)                                       │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                              ▼                                              │
+│   STAGE 2: OCR + EXTRACTION (Claude Sonnet 4)                              │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   Model: claude-sonnet-4-20250514                                   │  │
+│   │                                                                     │  │
+│   │   For each page:                                                    │  │
+│   │   1. Convert to image (if scanned)                                  │  │
+│   │   2. Send to Claude Sonnet 4 with extraction prompt:                │  │
+│   │                                                                     │  │
+│   │   "Extract all text from this medical document page. Preserve:      │  │
+│   │    - Headings and subheadings                                       │  │
+│   │    - Lists and bullet points                                        │  │
+│   │    - Tables (convert to markdown)                                   │  │
+│   │    - Footnotes and references                                       │  │
+│   │    - Diagrams (describe content)                                    │  │
+│   │    Handle dual-column layouts by reading left column first."        │  │
+│   │                                                                     │  │
+│   │   3. Receive structured text output                                 │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                              ▼                                              │
+│   STAGE 3: INTELLIGENT CHUNKING                                            │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   Chunking strategies:                                              │  │
+│   │                                                                     │  │
+│   │   ┌─────────────────┐    ┌─────────────────┐                       │  │
+│   │   │ BY SECTION      │    │ BY TOPIC        │                       │  │
+│   │   │                 │    │                 │                       │  │
+│   │   │ • Detect H1/H2  │    │ • Semantic      │                       │  │
+│   │   │ • Split at      │    │   similarity    │                       │  │
+│   │   │   headings      │    │ • Related       │                       │  │
+│   │   │ • Keep context  │    │   paragraphs    │                       │  │
+│   │   └─────────────────┘    └─────────────────┘                       │  │
+│   │                                                                     │  │
+│   │   Chunk size: 500-1000 tokens (optimal for LLM context)            │  │
+│   │   Overlap: 50 tokens (maintain continuity)                          │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                              ▼                                              │
+│   STAGE 4: STRUCTURED OUTPUT (JSON)                                        │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   {                                                                 │  │
+│   │     "document": {                                                   │  │
+│   │       "title": "Cardiology Revision Notes",                         │  │
+│   │       "source": "FACEM Revision Notes 2024",                        │  │
+│   │       "pages": 30,                                                  │  │
+│   │       "extractedAt": "2024-12-01T10:00:00Z"                         │  │
+│   │     },                                                              │  │
+│   │     "sections": [                                                   │  │
+│   │       {                                                             │  │
+│   │         "title": "Chest Pain",                                      │  │
+│   │         "content": "...",                                           │  │
+│   │         "topics": ["DDx", "Unstable Angina", "MINOCA"],             │  │
+│   │         "questionPotential": "high"                                 │  │
+│   │       },                                                            │  │
+│   │       {                                                             │  │
+│   │         "title": "Troponin",                                        │  │
+│   │         "content": "...",                                           │  │
+│   │         "topics": ["hsTnI", "hsTnT", "Interpretation"],             │  │
+│   │         "tables": [...],                                            │  │
+│   │         "questionPotential": "high"                                 │  │
+│   │       }                                                             │  │
+│   │     ],                                                              │  │
+│   │     "metadata": {                                                   │  │
+│   │       "totalChunks": 45,                                            │  │
+│   │       "processingTime": "12.3s",                                    │  │
+│   │       "ocrConfidence": 0.97                                         │  │
+│   │     }                                                               │  │
+│   │   }                                                                 │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                              │                                              │
+│                              ▼                                              │
+│   STAGE 5: EXAM ENGINE PROCESSING                                          │
+│   ┌─────────────────────────────────────────────────────────────────────┐  │
+│   │                                                                     │  │
+│   │   For each high-potential section:                                  │  │
+│   │   1. Identify question-worthy content                               │  │
+│   │   2. Generate questions (MCQ/SAQ/Viva)                              │  │
+│   │   3. Verify against evidence layer                                  │  │
+│   │   4. Apply confidence scoring                                       │  │
+│   │   5. Store in question bank                                         │  │
+│   │                                                                     │  │
+│   └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+IMPLEMENTATION CODE:
+
+```typescript
+// packages/pdf-extractor/index.ts
+
+interface PDFExtractionResult {
+  document: DocumentMetadata;
+  sections: Section[];
+  metadata: ProcessingMetadata;
+}
+
+class PDFExtractor {
+  
+  // Using Claude Sonnet 4 for OCR and extraction
+  private MODEL = 'claude-sonnet-4-20250514';
+  
+  async extract(file: File): Promise<PDFExtractionResult> {
+    // Stage 1: Intake
+    const pdfType = await this.detectPDFType(file);
+    
+    // Stage 2: OCR + Extraction
+    const pages = await this.extractPages(file, pdfType);
+    
+    // Stage 3: Chunking
+    const chunks = this.chunkContent(pages);
+    
+    // Stage 4: Structure
+    const structured = await this.structureContent(chunks);
+    
+    return structured;
+  }
+  
+  private async extractPages(file: File, type: PDFType): Promise<Page[]> {
+    const pages: Page[] = [];
+    
+    for (const pageNum of this.getPageNumbers(file)) {
+      const pageImage = await this.pageToImage(file, pageNum);
+      
+      // Use Claude Sonnet 4 for OCR + semantic extraction
+      const extracted = await this.callClaude({
+        model: this.MODEL,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'image', source: pageImage },
+            { type: 'text', text: this.getExtractionPrompt() }
+          ]
+        }]
+      });
+      
+      pages.push({
+        number: pageNum,
+        content: extracted,
+        confidence: this.calculateConfidence(extracted)
+      });
+    }
+    
+    return pages;
+  }
+  
+  private chunkContent(pages: Page[]): Chunk[] {
+    const fullText = pages.map(p => p.content).join('\n\n');
+    const sections = this.detectSections(fullText);
+    
+    return sections.flatMap(section => 
+      this.splitIntoChunks(section, {
+        maxTokens: 800,
+        overlap: 50
+      })
+    );
+  }
+  
+  private getExtractionPrompt(): string {
+    return `Extract all text from this medical document page.
+    
+    Preserve:
+    - Headings and subheadings (mark with # or ##)
+    - Lists and bullet points
+    - Tables (convert to markdown format)
+    - Footnotes and references
+    - Important terms or definitions
+    
+    For dual-column layouts, read left column first, then right.
+    For tables, preserve all rows and columns.
+    For diagrams, describe the content in [brackets].
+    
+    Return clean, structured markdown.`;
+  }
+}
+```
+
+================================================================================
+SECTION 7: UPDATED MONOREPO STRUCTURE
+================================================================================
+
+ed-ai-tutor/
+│
+├── apps/
+│   └── web/
+│       ├── app/
+│       │   ├── page.tsx
+│       │   ├── exam/
+│       │   │   ├── page.tsx
+│       │   │   ├── [examId]/
+│       │   │   └── components/
+│       │   │       ├── ExamHeader.tsx
+│       │   │       ├── QuestionCard.tsx
+│       │   │       ├── QuestionNavigation.tsx
+│       │   │       ├── ExamResults.tsx
+│       │   │       ├── Timer.tsx
+│       │   │       └── ModeToggle.tsx
+│       │   ├── upload/
+│       │   │   └── page.tsx          # PDF upload interface
+│       │   └── api/
+│       │       ├── chat/
+│       │       ├── exam/
+│       │       ├── pdf/
+│       │       │   └── extract/      # PDF extraction endpoint
+│       │       └── evidence/
+│       │           └── route.ts      # Cached evidence endpoint
+│       ├── components/
+│       ├── hooks/
+│       │   ├── useExamState.ts       # ⭐ Exam state machine
+│       │   ├── useTimer.ts
+│       │   └── useEvidenceCache.ts
+│       └── styles/
+│
+├── packages/
+│   │
+│   ├── core-principles/
+│   │   └── index.ts
+│   │
+│   ├── evidence-layer/               # ⭐ OPTIMIZATION 1
+│   │   ├── index.ts
+│   │   ├── cache/
+│   │   │   ├── redisCache.ts
+│   │   │   ├── precomputedCache.ts   # Pre-cached common topics
+│   │   │   └── cacheManager.ts       # Handles invalidation rules
+│   │   ├── batch/
+│   │   │   └── batchProcessor.ts     # Parallel API calls
+│   │   ├── apis/
+│   │   │   ├── pubmed.ts
+│   │   │   ├── googleScholar.ts      # Via SerpAPI
+│   │   │   ├── crossref.ts
+│   │   │   └── openAlex.ts
+│   │   └── aggregator.ts
+│   │
+│   ├── anti-hallucination/           # ⭐ OPTIMIZATION 2 & 3
+│   │   ├── index.ts
+│   │   ├── claimExtractor.ts         # Regex + LLM extraction
+│   │   ├── claimCategorizer.ts       # Guideline vs Research
+│   │   ├── verificationPipelines/
+│   │   │   ├── guidelineVerifier.ts
+│   │   │   └── researchVerifier.ts
+│   │   ├── confidenceScorer.ts       # Formal rubric
+│   │   └── outputFormatter.ts        # Add icons + caveats
+│   │
+│   ├── exam-engines/                 # ⭐ OPTIMIZATION 4 (backend)
+│   │   ├── index.ts
+│   │   ├── mcqEngine.ts
+│   │   ├── saqEngine.ts
+│   │   ├── vivaEngine.ts
+│   │   ├── osceEngine.ts
+│   │   ├── scbdEngine.ts
+│   │   ├── markingEngine.ts
+│   │   ├── modeDetector.ts
+│   │   └── questionBank.ts           # Persisted questions
+│   │
+│   ├── pdf-extractor/                # ⭐ OPTIMIZATION 5
+│   │   ├── index.ts
+│   │   ├── intake/
+│   │   │   ├── fileValidator.ts
+│   │   │   └── typeDetector.ts
+│   │   ├── extraction/
+│   │   │   ├── claudeOCR.ts          # Claude Sonnet 4 OCR
+│   │   │   └── textExtractor.ts
+│   │   ├── chunking/
+│   │   │   ├── sectionDetector.ts
+│   │   │   ├── semanticChunker.ts
+│   │   │   └── chunkManager.ts
+│   │   ├── output/
+│   │   │   ├── structuredOutput.ts
+│   │   │   └── jsonGenerator.ts
+│   │   └── questionGenerator.ts      # Generate Qs from chunks
+│   │
+│   ├── clinical-engines/
+│   │   └── ... (unchanged)
+│   │
+│   ├── research-engines/
+│   │   └── ... (unchanged)
+│   │
+│   ├── model-adapter/
+│   │   ├── index.ts
+│   │   ├── openai.ts
+│   │   ├── anthropic.ts              # Claude Sonnet 4
+│   │   ├── llama.ts
+│   │   └── types.ts
+│   │
+│   └── safety-layer/
+│       └── ... (unchanged)
+│
+├── data/
+│   ├── json-engines/
+│   ├── instructions/
+│   ├── reference-lists/
+│   └── precomputed-evidence/         # ⭐ Pre-cached evidence
+│       ├── cardiology.json
+│       ├── respiratory.json
+│       ├── neurology.json
+│       ├── paediatrics.json
+│       ├── trauma.json
+│       ├── toxicology.json
+│       └── ... (more topics)
+│
+├── docs/
+│   ├── blueprint-v5.1.md
+│   ├── optimizations.md              # Document all 5 optimizations
+│   ├── confidence-rubric.md
+│   └── api-reference.md
+│
+└── infrastructure/
+    ├── redis/                        # ⭐ Cache configuration
+    │   └── redis.conf
+    └── docker/
+        └── docker-compose.yml
+
+================================================================================
+SECTION 8: TECH STACK
+================================================================================
+
+FRONTEND:
+• Framework: Next.js 14+ (App Router)
+• Styling: Tailwind CSS
+• Animations: Framer Motion
+• Hosting: Vercel
+• Type: Server-side rendered + Client components
+
+BACKEND:
+• Runtime: Node.js / TypeScript
+• API: Next.js API Routes (serverless)
+• Alternative: Python FastAPI (if preferred)
+
+DATABASE:
+• Primary: PostgreSQL
+• Provider: Supabase or Neon
+• Use: User accounts, logs, analytics, exam history
+
+CACHING:
+• Redis Cloud or Supabase Cache
+• TTL-based with version invalidation
+• Pre-computed evidence packages
+
+LLM PROVIDERS:
+• OpenAI (GPT-4 / GPT-4.1 / GPT-5) — PRIMARY
+• Anthropic Claude Sonnet 4 (claude-sonnet-4-20250514) — SECONDARY
+• Meta Llama 4 — FUTURE (self-hosted)
+
+RESEARCH API INTEGRATIONS:
+• PubMed API (NCBI E-utilities) — Official API
+• Google Scholar (via SerpAPI or similar) — No official API available
+• Crossref API — DOI verification
+• OpenAlex API — Open research data
+• Semantic Scholar API — Paper metadata
+
+KNOWLEDGE STORAGE:
+• GitHub repository (guidelines, indexes)
+• Supabase Storage or S3 (PDFs, images)
+
+================================================================================
+SECTION 9: UPDATED DEVELOPMENT ROADMAP
+================================================================================
+
+PHASE 1 — FOUNDATION (Week 1-2)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Set up monorepo with Turborepo                                          │
+│ [ ] Initialize Next.js app with Tailwind                                    │
+│ [ ] Set up Redis/Supabase for caching                                       │
+│ [ ] Create core-principles package                                          │
+│ [ ] Set up environment variables                                            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 2 — HIGH-PERFORMANCE EVIDENCE LAYER (Week 2-4) ⭐ OPTIMIZATION 1
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build evidence-layer package                                            │
+│ [ ] Implement Redis caching layer with invalidation rules                   │
+│ [ ] Build batch API processor (parallel calls)                              │
+│ [ ] Integrate PubMed, Google Scholar (via SerpAPI), Crossref, OpenAlex     │
+│ [ ] Create pre-computed evidence packages for common topics                 │
+│ [ ] Test latency targets: <1.5s for fresh, <500ms for cached               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 3 — ENHANCED ANTI-HALLUCINATION (Week 4-6) ⭐ OPTIMIZATION 2 & 3
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build claim extraction module (regex + LLM)                             │
+│ [ ] Implement claim categorization (guideline vs research)                  │
+│ [ ] Build dual verification pipelines                                       │
+│ [ ] Implement formal confidence scoring rubric                              │
+│ [ ] Add confidence icons and caveats to output                              │
+│ [ ] Test with sample outputs, verify accuracy                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 4 — LLM ADAPTER (Week 6-7)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build model-adapter package                                             │
+│ [ ] Implement OpenAI + Anthropic (Claude Sonnet 4) integration              │
+│ [ ] Add principle injection to all calls                                    │
+│ [ ] Add failover logic                                                      │
+│ [ ] Test both providers                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 5 — PDF EXTRACTION PIPELINE (Week 7-9) ⭐ OPTIMIZATION 5
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build pdf-extractor package                                             │
+│ [ ] Implement Claude Sonnet 4 OCR integration                               │
+│ [ ] Build intelligent chunking (section + semantic)                         │
+│ [ ] Create structured JSON output                                           │
+│ [ ] Build question generator from chunks                                    │
+│ [ ] Test with various PDF types (scanned, dual-column, tables)             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 6 — CLINICAL ENGINES (Week 9-11)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Organize all JSON engines                                               │
+│ [ ] Build clinical-engines package                                          │
+│ [ ] Implement all specialty engines                                         │
+│ [ ] Integrate with evidence layer + anti-hallucination                      │
+│ [ ] Test end-to-end clinical queries                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 7 — EXAM ENGINES (Week 11-13)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build exam-engines package                                              │
+│ [ ] Implement MCQ, SAQ, Viva, OSCE, SCBD engines                           │
+│ [ ] Implement marking engine with ACEM/RCEM standards                       │
+│ [ ] Build question bank persistence                                         │
+│ [ ] Test question generation quality                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 8 — PROFESSIONAL EXAM UX (Week 13-15) ⭐ OPTIMIZATION 4
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build exam state machine (useExamState)                                 │
+│ [ ] Create QuestionCard component with animations                           │
+│ [ ] Implement timer with pause/resume                                       │
+│ [ ] Build pagination and navigation                                         │
+│ [ ] Create answer reveal animations                                         │
+│ [ ] Implement mobile-responsive design                                      │
+│ [ ] Build exam history and performance tracking                             │
+│ [ ] User testing and UX refinement                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 9 — RESEARCH ENGINES (Week 15-16)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Build research-engines package                                          │
+│ [ ] Implement PICO, CASP, GRADE, meta-analysis                             │
+│ [ ] Integrate with evidence layer                                           │
+│ [ ] Test research queries                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 10 — INTEGRATION & TESTING (Week 16-17)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Full end-to-end integration testing                                     │
+│ [ ] Performance testing (latency targets)                                   │
+│ [ ] Security audit                                                          │
+│ [ ] Load testing                                                            │
+│ [ ] Bug fixes and optimization                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 11 — DEPLOYMENT (Week 17-18)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Deploy to Vercel                                                        │
+│ [ ] Set up Redis Cloud                                                      │
+│ [ ] Configure domain (www.edaitutor.org)                                    │
+│ [ ] Set up monitoring and alerting                                          │
+│ [ ] Soft launch with beta users                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 12 — LLAMA INTEGRATION (Week 19+)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Set up Llama hosting                                                    │
+│ [ ] Integrate in model adapter                                              │
+│ [ ] Test failover with all 3 providers                                      │
+│ [ ] Ensure principles enforced on Llama                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+PHASE 13 — ADVANCED FEATURES (Ongoing)
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] User accounts / authentication                                          │
+│ [ ] Pro tier / subscriptions                                                │
+│ [ ] Mobile PWA                                                              │
+│ [ ] Analytics dashboard                                                     │
+│ [ ] AI-driven guideline comparison                                          │
+│ [ ] Spaced repetition for questions                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 10: PERFORMANCE TARGETS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        PERFORMANCE BENCHMARKS                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   LATENCY TARGETS:                                                          │
+│   ┌────────────────────────────┬─────────────┬─────────────┐               │
+│   │ Operation                  │ Target      │ Maximum     │               │
+│   ├────────────────────────────┼─────────────┼─────────────┤               │
+│   │ Pre-cached evidence lookup │ <100ms      │ 300ms       │               │
+│   │ Cached query               │ <500ms      │ 1s          │               │
+│   │ Fresh evidence query       │ <1.5s       │ 3s          │               │
+│   │ Claim verification         │ <500ms      │ 1s          │               │
+│   │ Question generation        │ <3s         │ 5s          │               │
+│   │ PDF page extraction        │ <2s/page    │ 4s/page     │               │
+│   │ Full chat response         │ <4s         │ 8s          │               │
+│   └────────────────────────────┴─────────────┴─────────────┘               │
+│                                                                             │
+│   ACCURACY TARGETS:                                                         │
+│   ┌────────────────────────────┬─────────────┐                             │
+│   │ Metric                     │ Target      │                             │
+│   ├────────────────────────────┼─────────────┤                             │
+│   │ Claim verification accuracy│ >95%        │                             │
+│   │ False positive rate        │ <2%         │                             │
+│   │ Hallucination detection    │ >98%        │                             │
+│   │ PDF extraction accuracy    │ >97%        │                             │
+│   │ Question quality (human)   │ >90%        │                             │
+│   └────────────────────────────┴─────────────┘                             │
+│                                                                             │
+│   AVAILABILITY TARGETS:                                                     │
+│   ┌────────────────────────────┬─────────────┐                             │
+│   │ Metric                     │ Target      │                             │
+│   ├────────────────────────────┼─────────────┤                             │
+│   │ Uptime                     │ 99.9%       │                             │
+│   │ LLM failover success       │ 99%         │                             │
+│   │ Cache hit rate             │ >70%        │                             │
+│   └────────────────────────────┴─────────────┘                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 11: ENVIRONMENT VARIABLES
+================================================================================
+
+# .env.local
+
+# ===== LLM PROVIDERS =====
+OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=sk-ant-...
+
+# ===== RESEARCH APIs =====
+PUBMED_API_KEY=...
+SERPAPI_KEY=...                    # For Google Scholar (no official API)
+CROSSREF_EMAIL=your@email.com      # Polite pool access
+
+# ===== GITHUB =====
+GITHUB_TOKEN=ghp_...
+GITHUB_REPO_OWNER=your-username
+GITHUB_REPO_NAME=ed-ai-tutor-knowledge
+
+# ===== DATABASE =====
+DATABASE_URL=postgresql://...
+SUPABASE_URL=https://...
+SUPABASE_ANON_KEY=...
+
+# ===== CACHING =====
+REDIS_URL=redis://...
+CACHE_TTL_HOURS=48
+
+# ===== LLAMA (Future) =====
+LLAMA_API_URL=http://localhost:11434
+
+# ===== APP =====
+NEXT_PUBLIC_APP_URL=https://www.edaitutor.org
+
+================================================================================
+SECTION 12: WHAT MAKES THIS "WORLD'S BEST"
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    COMPETITIVE ADVANTAGES                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   1. EVIDENCE-FIRST ARCHITECTURE                                            │
+│      Unlike generic AI tutors, EVERY output is verified against             │
+│      accredited medical guidelines and research. No hallucinations.         │
+│                                                                             │
+│   2. HIGH PERFORMANCE                                                       │
+│      Aggressive caching + batch processing = sub-second responses           │
+│      for common queries. Users feel the speed.                              │
+│                                                                             │
+│   3. TRANSPARENT CONFIDENCE                                                 │
+│      Clear 🟢🟡⚪❓ indicators tell users exactly how reliable              │
+│      each piece of information is. Trust through transparency.              │
+│                                                                             │
+│   4. EXAM-AUTHENTIC CONTENT                                                 │
+│      Questions generated to ACEM/RCEM standards with proper                 │
+│      marking schemes. Real exam preparation, not generic quizzes.           │
+│                                                                             │
+│   5. MULTI-LLM RESILIENCE                                                   │
+│      OpenAI + Claude Sonnet 4 + Llama with automatic failover.              │
+│      Platform never goes down due to single provider issues.                │
+│                                                                             │
+│   6. PDF → QUESTIONS PIPELINE                                               │
+│      Upload any medical PDF, get high-quality exam questions.               │
+│      Unique capability no competitor offers at this quality.                │
+│                                                                             │
+│   7. PROFESSIONAL UX                                                        │
+│      Clean, mobile-friendly interface with smooth animations.               │
+│      Feels like a premium product, not a hobby project.                     │
+│                                                                             │
+│   8. SPECIALTY-SPECIFIC ENGINES                                             │
+│      ECG analyzer, VBG/ABG interpreter, toxicology RRSIDEAD —              │
+│      purpose-built tools for EM, not generic medical AI.                    │
+│                                                                             │
+│   9. RESEARCH INTEGRATION                                                   │
+│      PICO, CASP, GRADE, meta-analysis tools built in.                       │
+│      From learning to evidence-based practice in one platform.              │
+│                                                                             │
+│   10. COMPLETE INDEPENDENCE                                                 │
+│       No reliance on GPT Store or any single vendor.                        │
+│       You own the platform, the data, and the future.                       │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 13: APPROVED SOURCE LISTS
+================================================================================
+
+ACCREDITED GUIDELINES:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ • ACEM (Australasian College for Emergency Medicine)                        │
+│ • RCEM (Royal College of Emergency Medicine)                                │
+│ • ANZCOR (Australian and New Zealand Committee on Resuscitation)            │
+│ • ATLS (Advanced Trauma Life Support)                                       │
+│ • AHA/ILCOR (American Heart Association / ILCOR)                            │
+│ • NICE (National Institute for Health and Care Excellence)                  │
+│ • WHO (World Health Organization)                                           │
+│ • RCH (Royal Children's Hospital Melbourne)                                 │
+│ • PCH (Perth Children's Hospital)                                           │
+│ • Starship (Starship Children's Health, NZ)                                 │
+│ • GINA (Global Initiative for Asthma)                                       │
+│ • GOLD (Global Initiative for COPD)                                         │
+│ • TSANZ (Thoracic Society of Australia and New Zealand)                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APPROVED TEXTBOOKS:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PRIMARY EXAM:                                                               │
+│ • Moore's Clinically Oriented Anatomy                                       │
+│ • McMinn's Clinical Atlas of Human Anatomy                                  │
+│ • Ganong's Review of Medical Physiology                                     │
+│ • West's Respiratory Physiology                                             │
+│ • Robbins & Cotran Pathologic Basis of Disease                              │
+│ • Katzung Basic & Clinical Pharmacology                                     │
+│                                                                             │
+│ FELLOWSHIP EXAM:                                                            │
+│ • Cameron's Textbook of Adult Emergency Medicine (5th ed)                   │
+│ • Tintinalli's Emergency Medicine (9th ed)                                  │
+│ • Rosen's Emergency Medicine (10th ed)                                      │
+│ • Nelson Textbook of Pediatrics                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APPROVED FOAMed:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ • LITFL (Life in the Fast Lane)                                             │
+│ • EM Cases                                                                  │
+│ • EMCrit                                                                    │
+│ • RebelEM                                                                   │
+│ • First10EM                                                                 │
+│ • ERExam                                                                    │
+│ • ALiEM (Academic Life in Emergency Medicine)                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+APPROVED JOURNALS:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ • Annals of Emergency Medicine                                              │
+│ • Emergency Medicine Journal (EMJ)                                          │
+│ • Academic Emergency Medicine                                               │
+│ • Emergency Medicine Australasia                                            │
+│ • The Lancet                                                                │
+│ • BMJ                                                                       │
+│ • NEJM                                                                      │
+│ • JAMA                                                                      │
+│ • Resuscitation                                                             │
+│ • Critical Care Medicine                                                    │
+│ • Pediatrics                                                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+TOXICOLOGY SOURCES:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ AUSTRALIA-FIRST:                                                            │
+│ • LITFL Toxicology                                                          │
+│ • Austin Health Clinical Toxicology                                         │
+│ • Queensland Poisons Information Centre                                     │
+│ • RCH Toxicology Guidelines                                                 │
+│ • ECI (Emergency Care Institute NSW)                                        │
+│                                                                             │
+│ INTERNATIONAL:                                                              │
+│ • TOXBASE                                                                   │
+│ • Clinical Toxicology (journal)                                             │
+│ • WHO Poison Guidelines                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 14: SUCCESS METRICS
+================================================================================
+
+MVP SUCCESS (Phase 1-11):
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] Platform runs independently on www.edaitutor.org                        │
+│ [ ] All 5 optimizations implemented and working                             │
+│ [ ] Latency targets met (cached <500ms, fresh <1.5s)                       │
+│ [ ] Confidence scoring rubric active on all outputs                         │
+│ [ ] Exam mode with full UX (timer, pagination, reveal)                      │
+│ [ ] PDF extraction generating quality questions                             │
+│ [ ] 4 Non-Negotiable Principles enforced throughout                         │
+│ [ ] Zero hallucinations in testing                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+WORLD'S BEST SUCCESS:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [ ] User satisfaction >4.5/5                                                │
+│ [ ] Exam pass rate improvement measurable                                   │
+│ [ ] <1% complaint rate about accuracy                                       │
+│ [ ] Recognized by ACEM/RCEM trainees as go-to resource                     │
+│ [ ] Sustainable revenue model                                               │
+│ [ ] Global reach beyond Australia/NZ                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+SECTION 15: DISASTER RECOVERY PLAN
+================================================================================
+
+IF DEVELOPMENT THREAD BREAKS:
+1. Upload this blueprint (v5.1) to new conversation
+2. Share current codebase (GitHub link or files)
+3. Indicate which phase/step you were on
+4. Remind about the 4 Non-Negotiable Principles
+5. Continue from exact step
+
+IF LLM PROVIDER FAILS:
+1. Auto-failover kicks in (OpenAI → Claude Sonnet 4 → Llama)
+2. Log the failure for monitoring
+3. Alert admin if all providers fail
+4. CRITICAL: Principles must be enforced on fallback provider too
+
+IF EVIDENCE LAYER FAILS:
+1. Log the specific API that failed (PubMed, SerpAPI, etc.)
+2. Attempt alternate research APIs
+3. If all fail: respond with "Unable to verify with research sources"
+4. NEVER proceed without evidence verification
+
+IF CACHE BECOMES STALE:
+1. Check guideline timestamp/version mismatch
+2. Invalidate affected cache entries
+3. Rebuild evidence packages for affected topics
+4. Log invalidation for audit trail
+
+IF ANTI-HALLUCINATION DETECTS ISSUES:
+1. Flag uncertain content clearly
+2. Do NOT output unverified information
+3. Respond: "Unable to verify — source required"
+4. Log for review
+
+================================================================================
+SECTION 16: QUICK REFERENCE — CORE ELEMENTS
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    4 NON-NEGOTIABLE PRINCIPLES                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   PRINCIPLE 1: Clinical → Accredited Guidelines + FOAMed ONLY               │
+│                                                                             │
+│   PRINCIPLE 2: ALL Modes → Evidence-Based Sources + Research Engines        │
+│                                                                             │
+│   PRINCIPLE 3: Exam → ACEM/RCEM Standards + Accredited Textbooks            │
+│                                                                             │
+│   PRINCIPLE 4: Anti-Hallucination → ALWAYS ON, Never Compromise             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    5 CRITICAL OPTIMIZATIONS                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   OPT 1: Evidence-Layer Caching (3-7s → 0.5-1.5s)                          │
+│                                                                             │
+│   OPT 2: Intelligent Claim Extraction (regex + LLM)                         │
+│                                                                             │
+│   OPT 3: Formal Confidence Rubric (🟢🟡⚪❓)                                │
+│                                                                             │
+│   OPT 4: Professional Exam UX (state machine + animations)                  │
+│                                                                             │
+│   OPT 5: Robust PDF Pipeline (Claude Sonnet 4 OCR + chunking)              │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    CONFIDENCE SCORING RUBRIC                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   🟢 HIGH      ≥2 sources OR strong guideline, no conflicts                │
+│   🟡 MEDIUM    1 source, no conflict                                        │
+│   ⚪ LOW       Weak or contradictory evidence                               │
+│   ❓ UNCERTAIN No verified source → "Unable to verify"                      │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    KEY MODEL REFERENCES                                     │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   Claude Model: claude-sonnet-4-20250514                                    │
+│   Google Scholar: via SerpAPI (no official API)                             │
+│   Cache Invalidation: On guideline timestamp/version mismatch               │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+END OF BLUEPRINT v5.1 (FINAL) — WORLD'S BEST ED AI TUTOR
+================================================================================
+
+This blueprint represents the culmination of:
+• 5 GPT instruction sets (Main, Beta, Primary, Fellowship, EBM Research)
+• 4 Non-Negotiable Core Principles
+• 5 Critical Performance Optimizations
+• 4 Final Technical Tweaks
+• Complete system architecture with implementation code
+• 13-phase development roadmap
+• Performance targets and success metrics
+
+Build this, and you will have the world's best Emergency Medicine AI Tutor.
+
+================================================================================

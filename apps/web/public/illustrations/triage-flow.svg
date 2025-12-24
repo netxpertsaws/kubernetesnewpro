@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="650" viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e40af" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0.12"/>
+    </linearGradient>
+    <style>
+      .title{font:700 28px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0b1020}
+      .node{fill:#fff;stroke:#1e40af;stroke-opacity:0.25;stroke-width:3;rx:18;ry:18}
+      .label{font:700 22px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0b1020}
+      .small{font:500 16px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#334155}
+      .accent{fill:#f97316; fill-opacity:0.10; stroke:#f97316; stroke-opacity:0.35; stroke-width:2; rx:14; ry:14}
+      .arrow{stroke:#0b1020; stroke-opacity:0.35; stroke-width:4; fill:none; marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#0b1020" fill-opacity="0.35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="650" fill="url(#bg3)"/>
+  <text x="40" y="64" class="title">Safe troubleshooting flow (evidence → verify → act)</text>
+
+  <rect x="80" y="160" width="260" height="120" class="node"/>
+  <text x="120" y="210" class="label">1) Symptom</text>
+  <text x="120" y="242" class="small">What is broken?</text>
+
+  <rect x="380" y="160" width="310" height="120" class="node"/>
+  <text x="420" y="210" class="label">2) Evidence</text>
+  <text x="420" y="242" class="small">Events • logs • status</text>
+
+  <rect x="730" y="160" width="390" height="120" class="node"/>
+  <text x="770" y="210" class="label">3) Hypotheses</text>
+  <text x="770" y="242" class="small">Rank likely causes</text>
+
+  <rect x="200" y="360" width="390" height="140" class="node"/>
+  <text x="240" y="412" class="label">4) Verify fast</text>
+  <text x="240" y="444" class="small">1–2 checks per hypothesis</text>
+  <rect x="240" y="462" width="310" height="30" class="accent"/>
+  <text x="255" y="483" class="small">Stop if evidence conflicts</text>
+
+  <rect x="650" y="360" width="470" height="140" class="node"/>
+  <text x="690" y="412" class="label">5) Act safely</text>
+  <text x="690" y="444" class="small">Low-risk → risky w/ rollback</text>
+  <rect x="690" y="462" width="390" height="30" class="accent"/>
+  <text x="705" y="483" class="small">Risk label • rollback • stop conditions</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M340 220 C360 220 360 220 380 220"/>
+  <path class="arrow" d="M690 220 C710 220 710 220 730 220"/>
+  <path class="arrow" d="M910 280 C910 320 910 320 820 360"/>
+  <path class="arrow" d="M540 280 C540 320 540 320 420 360"/>
+  <path class="arrow" d="M590 430 C620 430 620 430 650 430"/>
+
+  <text x="860" y="325" class="small">Validate</text>
+  <text x="465" y="325" class="small">Reduce guesswork</text>
+</svg>

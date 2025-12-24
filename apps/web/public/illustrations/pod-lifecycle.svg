@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="650" viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e40af" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0.12"/>
+    </linearGradient>
+    <style>
+      .title{font:700 28px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0b1020}
+      .step{fill:#fff;stroke:#1e40af;stroke-opacity:0.25;stroke-width:3;rx:18;ry:18}
+      .label{font:700 22px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0b1020}
+      .small{font:500 16px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#334155}
+      .warn{fill:#f97316; fill-opacity:0.10; stroke:#f97316; stroke-opacity:0.35; stroke-width:2; rx:14; ry:14}
+      .arrow{stroke:#0b1020; stroke-opacity:0.35; stroke-width:4; fill:none; marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#0b1020" fill-opacity="0.35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="650" fill="url(#bg2)"/>
+  <text x="40" y="64" class="title">Pod lifecycle &amp; common failure points</text>
+
+  <!-- Steps -->
+  <rect x="70" y="130" width="290" height="130" class="step"/>
+  <text x="110" y="178" class="label">Pending</text>
+  <text x="110" y="210" class="small">Scheduling / resources</text>
+  <rect x="95" y="225" width="240" height="30" class="warn"/>
+  <text x="110" y="246" class="small">Check: Events, Requests/Limits</text>
+
+  <rect x="440" y="130" width="290" height="130" class="step"/>
+  <text x="480" y="178" class="label">ContainerCreating</text>
+  <text x="480" y="210" class="small">CNI / CSI / image</text>
+  <rect x="465" y="225" width="240" height="30" class="warn"/>
+  <text x="480" y="246" class="small">Check: kubelet + CNI logs</text>
+
+  <rect x="810" y="130" width="290" height="130" class="step"/>
+  <text x="850" y="178" class="label">Running</text>
+  <text x="850" y="210" class="small">Healthy probes</text>
+  <rect x="835" y="225" width="240" height="30" class="warn"/>
+  <text x="850" y="246" class="small">Check: readiness / liveness</text>
+
+  <rect x="210" y="340" width="320" height="150" class="step"/>
+  <text x="250" y="392" class="label">CrashLoopBackOff</text>
+  <text x="250" y="425" class="small">App crash / config / deps</text>
+  <rect x="235" y="442" width="270" height="34" class="warn"/>
+  <text x="250" y="465" class="small">Check: logs, env, secrets</text>
+
+  <rect x="670" y="340" width="320" height="150" class="step"/>
+  <text x="710" y="392" class="label">ImagePullBackOff</text>
+  <text x="710" y="425" class="small">Registry / auth / tag</text>
+  <rect x="695" y="442" width="270" height="34" class="warn"/>
+  <text x="710" y="465" class="small">Check: image, secret, network</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M360 195 C410 195 410 195 440 195"/>
+  <path class="arrow" d="M730 195 C780 195 780 195 810 195"/>
+  <path class="arrow" d="M955 260 C955 315 955 315 830 340"/>
+  <path class="arrow" d="M585 260 C585 315 585 315 370 340"/>
+</svg>

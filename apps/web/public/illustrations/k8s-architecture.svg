@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="650" viewBox="0 0 1200 650" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e40af" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0.12"/>
+    </linearGradient>
+    <style>
+      .box{fill:#ffffff;stroke:#1e40af;stroke-opacity:0.25;stroke-width:3;rx:18;ry:18}
+      .title{font:700 28px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0b1020}
+      .label{font:600 20px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0b1020}
+      .small{font:500 16px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#334155}
+      .chip{fill:#f97316; fill-opacity:0.10; stroke:#f97316; stroke-opacity:0.35; stroke-width:2; rx:14; ry:14}
+      .arrow{stroke:#0b1020; stroke-opacity:0.35; stroke-width:4; fill:none; marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#0b1020" fill-opacity="0.35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="650" fill="url(#bg)"/>
+
+  <text x="40" y="64" class="title">Kubernetes architecture (high level)</text>
+
+  <!-- Control Plane -->
+  <rect x="60" y="120" width="500" height="470" class="box"/>
+  <text x="90" y="170" class="label">Control Plane</text>
+
+  <rect x="95" y="210" width="430" height="80" class="chip"/>
+  <text x="120" y="258" class="label">API Server</text>
+  <text x="300" y="258" class="small">authn/authz • admission</text>
+
+  <rect x="95" y="310" width="200" height="90" class="chip"/>
+  <text x="125" y="360" class="label">Scheduler</text>
+
+  <rect x="325" y="310" width="200" height="90" class="chip"/>
+  <text x="360" y="360" class="label">Controller</text>
+
+  <rect x="95" y="420" width="430" height="110" class="chip"/>
+  <text x="120" y="470" class="label">etcd</text>
+  <text x="195" y="470" class="small">cluster state store</text>
+  <text x="120" y="505" class="small">If etcd is slow: API timeouts, leader election issues, cascading failures.</text>
+
+  <!-- Worker Node -->
+  <rect x="640" y="120" width="500" height="470" class="box"/>
+  <text x="670" y="170" class="label">Worker Node</text>
+
+  <rect x="675" y="210" width="430" height="90" class="chip"/>
+  <text x="700" y="262" class="label">kubelet</text>
+  <text x="820" y="262" class="small">talks to API • manages pods</text>
+
+  <rect x="675" y="320" width="210" height="90" class="chip"/>
+  <text x="705" y="372" class="label">Container</text>
+  <text x="705" y="398" class="small">runtime</text>
+
+  <rect x="895" y="320" width="210" height="90" class="chip"/>
+  <text x="930" y="372" class="label">CNI</text>
+  <text x="930" y="398" class="small">networking</text>
+
+  <rect x="675" y="430" width="430" height="110" class="chip"/>
+  <text x="700" y="476" class="label">Pod</text>
+  <text x="770" y="476" class="small">containers • probes • volumes</text>
+  <text x="700" y="510" class="small">If Pod cannot start: check Events → ImagePull → CrashLoop → Probes → Dependencies.</text>
+
+  <!-- Arrows -->
+  <path class="arrow" d="M525 250 C640 250 640 250 675 250"/>
+  <text x="555" y="235" class="small">watch/list</text>
+
+  <path class="arrow" d="M780 300 C780 260 780 260 780 210"/>
+  <text x="800" y="240" class="small">status</text>
+
+  <path class="arrow" d="M920 410 C920 455 920 455 920 430"/>
+  <text x="940" y="455" class="small">datapath</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "k8s-troubleshoot-tutor",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev:web": "pnpm --filter @ktt/web dev",
+    "build:web": "pnpm --filter @ktt/shared build && pnpm --filter @ktt/prompts build && pnpm --filter @ktt/model-adapter build && pnpm --filter @ktt/triage-engines build && pnpm --filter @ktt/web build",
+    "vercel-build": "pnpm run build:web",
+    "lint:web": "pnpm --filter @ktt/web lint"
+  }
+}
